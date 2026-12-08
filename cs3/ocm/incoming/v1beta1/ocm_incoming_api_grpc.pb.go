@@ -47,13 +47,17 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type OcmIncomingAPIClient interface {
 	// Creates a new OCM share in response to a call from remote to `/ocm/shares`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1shares/post
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1shares/post
 	CreateOCMIncomingShare(ctx context.Context, in *CreateOCMIncomingShareRequest, opts ...grpc.CallOption) (*CreateOCMIncomingShareResponse, error)
-	// Updates an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// Updates an OCM share in response to a share-related notification from remote to
+	// `/ocm/notifications`, namely SHARE_ACCEPTED, SHARE_DECLINED, SHARE_CHANGE_PERMISSION,
+	// REQUEST_RESHARE and REQUEST_SHARE. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
 	UpdateOCMIncomingShare(ctx context.Context, in *UpdateOCMIncomingShareRequest, opts ...grpc.CallOption) (*UpdateOCMIncomingShareResponse, error)
-	// Deletes an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// Deletes an OCM share in response to a share-related notification from remote to
+	// `/ocm/notifications`, namely SHARE_UNSHARED, or a SHARE_DECLINED notification
+	// declining a pending, collection-scoped share request. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
 	DeleteOCMIncomingShare(ctx context.Context, in *DeleteOCMIncomingShareRequest, opts ...grpc.CallOption) (*DeleteOCMIncomingShareResponse, error)
 }
 
@@ -97,13 +101,17 @@ func (c *ocmIncomingAPIClient) DeleteOCMIncomingShare(ctx context.Context, in *D
 // for forward compatibility
 type OcmIncomingAPIServer interface {
 	// Creates a new OCM share in response to a call from remote to `/ocm/shares`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1shares/post
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1shares/post
 	CreateOCMIncomingShare(context.Context, *CreateOCMIncomingShareRequest) (*CreateOCMIncomingShareResponse, error)
-	// Updates an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// Updates an OCM share in response to a share-related notification from remote to
+	// `/ocm/notifications`, namely SHARE_ACCEPTED, SHARE_DECLINED, SHARE_CHANGE_PERMISSION,
+	// REQUEST_RESHARE and REQUEST_SHARE. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
 	UpdateOCMIncomingShare(context.Context, *UpdateOCMIncomingShareRequest) (*UpdateOCMIncomingShareResponse, error)
-	// Deletes an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// Deletes an OCM share in response to a share-related notification from remote to
+	// `/ocm/notifications`, namely SHARE_UNSHARED, or a SHARE_DECLINED notification
+	// declining a pending, collection-scoped share request. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
 	DeleteOCMIncomingShare(context.Context, *DeleteOCMIncomingShareRequest) (*DeleteOCMIncomingShareResponse, error)
 }
 

@@ -56,7 +56,7 @@ type InviteAPIClient interface {
 	ListInviteTokens(ctx context.Context, in *ListInviteTokensRequest, opts ...grpc.CallOption) (*ListInviteTokensResponse, error)
 	// Forwards a received invite to the remote sync'n'share system provider. The remote
 	// system SHALL get an `invite-accepted` call as follows:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
 	// MUST return CODE_NOT_FOUND if the token does not exist.
 	// MUST return CODE_INVALID_ARGUMENT if the token expired.
 	// MUST return CODE_ALREADY_EXISTS if the user already accepted an invite.
@@ -73,6 +73,15 @@ type InviteAPIClient interface {
 	// Finds users who accepted invite tokens by their attributes.
 	FindAcceptedUsers(ctx context.Context, in *FindAcceptedUsersRequest, opts ...grpc.CallOption) (*FindAcceptedUsersResponse, error)
 	// Delete a previously accepted remote user, that is unfriend that user.
+	// This MAY be called in response to a user-related notification from remote to
+	// `/ocm/notifications`, namely USER_REMOVED or CONTACT_REMOVED. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// For a local unlink, the authenticated caller is the local user.
+	// When notification_type is set, require a trusted notification handler.
+	// The handler checks the remote user's server against the verified
+	// senderDomain before calling.
+	// If handling CONTACT_REMOVED, unlink only this pair. Keep their shares
+	// and do not send a notification back.
 	// MUST return CODE_NOT_FOUND if the user does not exist.
 	DeleteAcceptedUser(ctx context.Context, in *DeleteAcceptedUserRequest, opts ...grpc.CallOption) (*DeleteAcceptedUserResponse, error)
 }
@@ -158,7 +167,7 @@ type InviteAPIServer interface {
 	ListInviteTokens(context.Context, *ListInviteTokensRequest) (*ListInviteTokensResponse, error)
 	// Forwards a received invite to the remote sync'n'share system provider. The remote
 	// system SHALL get an `invite-accepted` call as follows:
-	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
 	// MUST return CODE_NOT_FOUND if the token does not exist.
 	// MUST return CODE_INVALID_ARGUMENT if the token expired.
 	// MUST return CODE_ALREADY_EXISTS if the user already accepted an invite.
@@ -175,6 +184,15 @@ type InviteAPIServer interface {
 	// Finds users who accepted invite tokens by their attributes.
 	FindAcceptedUsers(context.Context, *FindAcceptedUsersRequest) (*FindAcceptedUsersResponse, error)
 	// Delete a previously accepted remote user, that is unfriend that user.
+	// This MAY be called in response to a user-related notification from remote to
+	// `/ocm/notifications`, namely USER_REMOVED or CONTACT_REMOVED. See:
+	// https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+	// For a local unlink, the authenticated caller is the local user.
+	// When notification_type is set, require a trusted notification handler.
+	// The handler checks the remote user's server against the verified
+	// senderDomain before calling.
+	// If handling CONTACT_REMOVED, unlink only this pair. Keep their shares
+	// and do not send a notification back.
 	// MUST return CODE_NOT_FOUND if the user does not exist.
 	DeleteAcceptedUser(context.Context, *DeleteAcceptedUserRequest) (*DeleteAcceptedUserResponse, error)
 }
